@@ -1,27 +1,46 @@
-# OneOver for Claude Code, Cursor, and other MCP clients
+# OneOver media kit for Claude Code and Codex
 
-[OneOver](https://oneover.com) is a remote [MCP](https://modelcontextprotocol.io) server that puts chat, image, video, and audio models from several vendors behind one API key. This repo is the official Claude Code plugin and the setup recipes for other clients.
+**Your agent writes the code. OneOver makes everything else.** Hero images, app icons, social share cards, product clips, and voiceovers, from every top image, video, and voice model, paid per asset, saved straight into your project.
 
-- **Endpoint:** `https://api.oneover.com/functions/v1/mcp` (Streamable HTTP, nothing to install)
-- **Auth:** `Authorization: Bearer oo_live_<secret>`. Mint a key at https://oneover.com/developers/dashboard
-- **Inspect without a key:** `initialize` and `tools/list` work unauthenticated. `tools/call` needs a key.
-- **Server card:** https://oneover.com/.well-known/mcp/server-card.json
+Keep your Claude or ChatGPT plan. This adds a camera to it.
+
+| Command | What lands in your repo | About |
+|---------|-------------------------|-------|
+| `/oneover:hero` | A 16:9 hero image for the landing page, plus a web-sized copy | 11 credits |
+| `/oneover:icons` | App icon, favicon set, apple-touch-icon, manifest entries | 12 credits |
+| `/oneover:og` | 1200x630 share cards with each page's exact title set on them | 11 credits |
+| `/oneover:demo` | A 5-second product clip and its poster frame | 25 credits |
+| `/oneover:voice` | A voiceover of any text, as WAV and MP3 | 1 credit |
+
+One credit is one cent. A new account gets 50 free credits, no card. More at https://oneover.com/agents.
 
 ## Claude Code
 
-Plugin (adds the server and a skill that tells Claude when to use it):
-
 ```
-export ONEOVER_API_KEY=oo_live_...
 /plugin marketplace add jonruppel/oneover-claude-plugin
 /plugin install oneover@oneover
 ```
 
-Or just the server:
+Then run `/mcp`, choose `plugin:oneover:oneover`, and sign in at oneover.com. No key to paste.
+
+Or add just the server, with a key from https://oneover.com/developers/dashboard:
 
 ```
 claude mcp add --transport http oneover https://api.oneover.com/functions/v1/mcp --header "Authorization: Bearer oo_live_YOUR_KEY"
 ```
+
+## Codex
+
+See [codex/README.md](codex/README.md): one `config.toml` entry, `codex mcp login oneover`, and an `AGENTS.md` snippet.
+
+## Other clients
+
+[OneOver](https://oneover.com) is a remote [MCP](https://modelcontextprotocol.io) server. Any client that speaks Streamable HTTP can use it.
+
+- **Endpoint:** `https://api.oneover.com/functions/v1/mcp`
+- **Auth:** OAuth sign-in, or `Authorization: Bearer oo_live_<secret>`
+- **Inspect without a key:** `initialize` and `tools/list` work unauthenticated
+- **Server card:** https://oneover.com/.well-known/mcp/server-card.json
 
 ## Cursor
 

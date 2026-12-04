@@ -1,17 +1,30 @@
 {
   "name": "oneover",
-  "owner": { "name": "OneOver", "url": "https://oneover.com" },
+  "owner": {
+    "name": "OneOver",
+    "url": "https://oneover.com"
+  },
   "metadata": {
-    "description": "Official OneOver plugins for Claude: chat, image, video, and audio models over MCP."
+    "description": "OneOver media kit for coding agents: images, video, voice, and music from every top model, saved into your project."
   },
   "plugins": [
     {
       "name": "oneover",
       "source": "./plugins/oneover",
-      "description": "Official OneOver MCP server and skill. Generate images, video, and audio, chat with other frontier models, and check credits.",
-      "homepage": "https://oneover.com/developers/mcp",
+      "description": "The media kit for your coding agent: hero images, icons, share cards, product clips, and voiceovers from every top model, saved into your project.",
+      "homepage": "https://oneover.com/agents",
       "category": "media",
-      "keywords": ["mcp", "image-generation", "video-generation", "audio", "chat", "oneover"]
+      "keywords": [
+        "mcp",
+        "image-generation",
+        "video-generation",
+        "voiceover",
+        "icons",
+        "og-image",
+        "assets",
+        "oneover"
+      ],
+      "version": "2.0.0"
     }
   ]
 }

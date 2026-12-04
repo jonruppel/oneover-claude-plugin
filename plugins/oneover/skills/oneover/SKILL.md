@@ -1,43 +1,61 @@
 ---
 name: oneover
-description: Use OneOver's official MCP server to generate images, video, and audio, chat with other frontier models (GPT, Gemini, Grok), run OneOver apps, list library assets, and check credits. Use when the user mentions OneOver, oneover.com, or asks to generate media or call another AI model through OneOver.
+description: Make images, video, voiceovers, and music for the project with OneOver, and save them into the repo. Use when the work needs a picture, icon, favicon, social share card, product clip, voiceover, or background music, or when the user mentions OneOver. Also covers asking GPT, Gemini, or Grok for a second opinion through OneOver's chat tool.
 ---
 
-# OneOver
+# OneOver media kit
 
-OneOver is an AI platform with chat, image, video, and audio models behind one API. It has its own remote MCP server. It is listed in the official MCP Registry as `com.oneover/mcp`, but not yet in the Claude.ai connector directory, so do not search for it there.
+OneOver puts the top image, video, voice, and music models behind one MCP server and one credit balance. You write the code; OneOver makes the assets; you save them into the project.
 
-- Endpoint: `https://api.oneover.com/functions/v1/mcp` (Streamable HTTP)
-- Auth: `Authorization: Bearer oo_live_<secret>`
-- Get a key: https://oneover.com/developers/dashboard
-- Docs: https://oneover.com/developers/mcp.md and https://oneover.com/llms.txt
+Slash commands in this plugin do the common jobs end to end: `/oneover:hero`, `/oneover:icons`, `/oneover:og`, `/oneover:demo`, `/oneover:voice`. When the user asks for one of those jobs in plain words, follow the same steps as that command's skill.
 
-## Connect
+## Connecting
 
-- Claude Code: `/plugin marketplace add jonruppel/oneover-claude-plugin`, then `/plugin install oneover@oneover`. Set `ONEOVER_API_KEY` in your environment first.
-- Claude.ai / Desktop: Settings, Connectors, Add custom connector, paste the endpoint URL, and add the key if asked.
-- Any other client: add the endpoint as a remote HTTP MCP server with the Authorization header.
+The plugin adds the server `oneover` at `https://api.oneover.com/functions/v1/mcp`. The first call asks the user to sign in: run `/mcp`, pick `plugin:oneover:oneover`, and sign in at oneover.com. A new account gets 50 free credits with no card.
 
-If the `oneover` tools are not available in this session, tell the user how to connect (above). Do not claim OneOver has no MCP.
+If the tools are missing or every call returns 401, tell the user to run `/mcp` and sign in. Do not say OneOver has no MCP server.
 
 ## Tools
 
 | Tool | Use |
 |------|-----|
-| `chat`, `list_models` | Stateless chat with other models; list what is available |
-| `generate_image` | Image from a prompt |
-| `generate_video`, `check_video`, `get_job` | Video is async: submit, then poll until `complete` or `failed` |
-| `generate_audio` | Speech or music |
-| `run_app`, `create_run`, `get_run` | Run OneOver apps |
-| `list_assets` | Browse the library |
-| `build_create`, `build_iterate`, `build_status`, `build_get_files`, `build_stop`, `build_publish` | Code Studio: build a page or small web app from a prompt. Async: poll `build_status` until `complete`. Needs a key with the `code` scope. `build_publish` makes an unlisted share link. |
-| `get_usage` | Balance and usage |
-| `create_topup` | Returns a Stripe Checkout URL. Spends money. |
+| `list_models` | Image and video models available now, with credits per request. Call it before picking an image or video model you have not used this session |
+| `generate_image` | `model`, `prompt`, optional `aspect_ratio` (`16:9`, `1:1`, `4:3`, `9:16`...) and `resolution_tier` (`1k`, `2k`, `4k`). Returns `image_url` |
+| `generate_video` | Async. Returns `request_id`; poll `check_video` every 15 to 20 seconds until `complete` or `failed`. Returns `video_url` |
+| `generate_audio` | `model`, `prompt`, `audio_kind` (`speech` or `music`). Returns `audio_url` |
+| `get_usage` | Credit balance |
+| `chat` | Ask another model (GPT, Gemini, Grok) for a second opinion |
+
+Good defaults when the user has no preference:
+
+| Job | Model | Cost |
+|-----|-------|------|
+| Photo or scene | `gemini-nano-banana-2.1` at `2k` | about 11 credits |
+| Artwork with words, logos, icons | `ideogram-4.6` | about 12 credits |
+| Cheap draft image | `flux-2-klein` | about 3 credits |
+| Short clip, 5 seconds | `grok-imagine-video-1.5-lite` | about 25 credits |
+| Voiceover | `gemini-3.8-flash-tts` (not in `list_models` yet) | about 1 credit |
+
+One credit is one US cent.
+
+## Saving assets into the project
+
+Every result is a URL on OneOver's CDN. A link is not the deliverable; the file in the repo is.
+
+1. Find where the project keeps static files: `public/` (Vite, Next.js, CRA), `static/` (SvelteKit, Hugo), `src/assets/` (Angular, some Vite apps), or `assets/`. Use the one the project already uses. If there is none, ask.
+2. Put each kind in its own folder: `images/`, `icons/`, `video/`, `audio/` under that root. Name files for what they show, in kebab-case: `hero-pour-over.jpg`, not `image1.jpg`.
+3. Download with `curl -fsSL "<url>" -o <path>`. Never overwrite an existing file without asking; add a suffix like `-2` instead.
+4. Images come back large. If ImageMagick (`magick`) or macOS `sips` is available, make a web copy no wider than 2400 px; keep `.jpg` for photos.
+5. When you reference the file in code, write real alt text that says what the picture shows.
+6. Finish with a short list: each file's path, the model, and the credits it cost.
+
+## Prompts
+
+Write prompts from the project itself: read the README, the landing page copy, and the theme colors before writing. Say the subject, the setting, the light, the palette, and where empty space should go for text. Image models misspell words; keep text out of photos and set it in code or with ImageMagick instead.
 
 ## Rules
 
-- Builds spend credits and take a while. Poll `build_status` sparingly, and use `build_stop` if the user changes their mind.
-- Never call `create_topup` without explicit user confirmation in this conversation.
-- Video takes a while. Poll `check_video` at a reasonable interval, not in a tight loop.
-- Generation spends the user's credits. For batches, confirm the count first.
-- Call `list_models` before naming a model; do not guess ids.
+- Generation spends the user's credits. For anything over about 50 credits in one go (several images, any video longer than 5 seconds, 4k), say the count and cost first and wait for a yes.
+- Never call `create_topup` unless the user asks to buy credits in this conversation.
+- Poll video every 15 to 20 seconds, not in a tight loop.
+- If a result is bad (garbled text, wrong shape, fake transparency checkerboards), say so and offer one retry with a better prompt. Do not retry silently.

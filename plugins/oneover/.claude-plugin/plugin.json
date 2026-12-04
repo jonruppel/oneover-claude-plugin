@@ -1,9 +1,23 @@
 {
   "name": "oneover",
-  "version": "1.0.0",
-  "description": "Official OneOver plugin. Connects Claude to the OneOver MCP server for image, video, and audio generation, multi-model chat, apps, assets, and usage.",
-  "author": { "name": "OneOver", "url": "https://oneover.com" },
-  "homepage": "https://oneover.com/developers/mcp",
+  "version": "2.0.0",
+  "description": "The media kit for your coding agent. Claude writes the code; OneOver makes the hero images, icons, share cards, product clips, and voiceovers, with every top model, paid per asset, and saves them into your project.",
+  "author": {
+    "name": "OneOver",
+    "url": "https://oneover.com"
+  },
+  "homepage": "https://oneover.com/agents",
   "license": "MIT",
-  "keywords": ["mcp", "oneover", "image", "video", "audio", "chat"]
+  "keywords": [
+    "mcp",
+    "oneover",
+    "image-generation",
+    "video-generation",
+    "voiceover",
+    "icons",
+    "og-image",
+    "assets",
+    "media"
+  ],
+  "displayName": "OneOver Media Kit"
 }
