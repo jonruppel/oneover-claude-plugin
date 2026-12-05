@@ -1,18 +1,22 @@
-# OneOver media kit for Claude Code and Codex
+# OneOver for Claude Code and Codex
 
-**Your agent writes the code. OneOver makes everything else.** Hero images, app icons, social share cards, product clips, and voiceovers, from every top image, video, and voice model, paid per asset, saved straight into your project.
+**Give your coding agent every generative tool.** Your agent writes the code. OneOver gives it images, video, voiceovers, and music from every top model, plus a second opinion from GPT, Gemini, or Grok, all through one MCP server and one credit balance. The files land in your project.
 
-Keep your Claude or ChatGPT plan. This adds a camera to it.
+Keep your Claude or ChatGPT plan. This is the toolbox that plugs into it.
 
-| Command | What lands in your repo | About |
-|---------|-------------------------|-------|
-| `/oneover:hero` | A 16:9 hero image for the landing page, plus a web-sized copy | 11 credits |
+| Command | What you get | About |
+|---------|--------------|-------|
+| `/oneover:hero` | A 16:9 hero image (product shot, landscape, lifestyle) plus a web-sized copy | 11 credits |
 | `/oneover:icons` | App icon, favicon set, apple-touch-icon, manifest entries | 12 credits |
-| `/oneover:og` | 1200x630 share cards with each page's exact title set on them | 11 credits |
+| `/oneover:og` | 1200x630 share cards with each page's exact title set on them | 0 to 11 credits |
 | `/oneover:demo` | A 5-second product clip and its poster frame | 25 credits |
 | `/oneover:voice` | A voiceover of any text, as WAV and MP3 | 1 credit |
+| `/oneover:music` | A 30-second track: a background loop, an intro, a bed for a video | 8 credits |
+| `/oneover:second-opinion` | GPT, Gemini, or Grok reviews your diff; your agent weighs each point | 1 to 3 credits |
 
-One credit is one cent. A new account gets 50 free credits, no card. More at https://oneover.com/agents.
+Or just ask in plain words: "make a photo of friends cooking for the landing page."
+
+One credit is one cent. Create a free account to get started; it comes with 50 credits. See every example at https://oneover.com/agents.
 
 ## Claude Code
 

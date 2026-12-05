@@ -5,13 +5,13 @@
     "url": "https://oneover.com"
   },
   "metadata": {
-    "description": "OneOver media kit for coding agents: images, video, voice, and music from every top model, saved into your project."
+    "description": "OneOver for coding agents: every generative tool (images, video, voice, music, and a second opinion from other labs' models) through one MCP server."
   },
   "plugins": [
     {
       "name": "oneover",
       "source": "./plugins/oneover",
-      "description": "The media kit for your coding agent: hero images, icons, share cards, product clips, and voiceovers from every top model, saved into your project.",
+      "description": "Give your coding agent every generative tool: images, video, voiceovers, music, and a second opinion from GPT, Gemini, or Grok, from every top model, saved into your project.",
       "homepage": "https://oneover.com/agents",
       "category": "media",
       "keywords": [
@@ -22,9 +22,11 @@
         "icons",
         "og-image",
         "assets",
-        "oneover"
+        "oneover",
+        "music",
+        "code-review"
       ],
-      "version": "2.0.0"
+      "version": "2.1.0"
     }
   ]
 }

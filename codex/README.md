@@ -1,6 +1,6 @@
 # OneOver for Codex
 
-The same media kit for OpenAI's Codex CLI: hero images, icons, share cards, product clips, and voiceovers, saved into your project.
+The same toolbox for OpenAI's Codex CLI: images, icons, share cards, product clips, voiceovers, music, and a second opinion from Claude, Gemini, or Grok, saved into your project.
 
 ## 1. Add the server
 
@@ -11,7 +11,7 @@ In `~/.codex/config.toml` (or `.codex/config.toml` in a trusted project):
 url = "https://api.oneover.com/functions/v1/mcp"
 ```
 
-Then sign in once. It opens oneover.com; a new account gets 50 free credits with no card:
+Then sign in once. It opens oneover.com; create a free account there to get started (it comes with 50 credits):
 
 ```bash
 codex mcp login oneover

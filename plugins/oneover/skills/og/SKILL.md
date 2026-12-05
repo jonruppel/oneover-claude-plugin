@@ -22,7 +22,7 @@ Image models misspell words. So the picture comes from OneOver and the words are
      \( -size 630x1200 gradient:'rgba(0,0,0,0.88)-rgba(0,0,0,0)' -rotate -90 \) -gravity west -composite \
      \( -background none -fill white -font "$TITLE_FONT" -pointsize 66 -interline-spacing -6 -size 560x caption:"$TITLE" \) \
        -gravity northwest -geometry +72+150 -composite \
-     \( -background none -fill "$ACCENT" -font "$BODY_FONT" -pointsize 26 label:"$SITE_NAME" \) \
+     \( +size -background none -fill "$ACCENT" -font "$BODY_FONT" -pointsize 26 label:"$SITE_NAME" \) \
        -gravity southwest -geometry +74+72 -composite \
      <static root>/og/<page-slug>.png
    ```

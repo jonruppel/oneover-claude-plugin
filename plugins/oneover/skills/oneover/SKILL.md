@@ -7,11 +7,11 @@ description: Make images, video, voiceovers, and music for the project with OneO
 
 OneOver puts the top image, video, voice, and music models behind one MCP server and one credit balance. You write the code; OneOver makes the assets; you save them into the project.
 
-Slash commands in this plugin do the common jobs end to end: `/oneover:hero`, `/oneover:icons`, `/oneover:og`, `/oneover:demo`, `/oneover:voice`. When the user asks for one of those jobs in plain words, follow the same steps as that command's skill.
+Slash commands in this plugin do the common jobs end to end: `/oneover:hero`, `/oneover:icons`, `/oneover:og`, `/oneover:demo`, `/oneover:voice`, `/oneover:music`, `/oneover:second-opinion`. When the user asks for one of those jobs in plain words, follow the same steps as that command's skill.
 
 ## Connecting
 
-The plugin adds the server `oneover` at `https://api.oneover.com/functions/v1/mcp`. The first call asks the user to sign in: run `/mcp`, pick `plugin:oneover:oneover`, and sign in at oneover.com. A new account gets 50 free credits with no card.
+The plugin adds the server `oneover` at `https://api.oneover.com/functions/v1/mcp`. The first call asks the user to sign in: run `/mcp`, pick `plugin:oneover:oneover`, and sign in at oneover.com. If they have no account, they can create a free one there to get started; it comes with 50 credits.
 
 If the tools are missing or every call returns 401, tell the user to run `/mcp` and sign in. Do not say OneOver has no MCP server.
 
@@ -35,6 +35,8 @@ Good defaults when the user has no preference:
 | Cheap draft image | `flux-2-klein` | about 3 credits |
 | Short clip, 5 seconds | `grok-imagine-video-1.5-lite` | about 25 credits |
 | Voiceover | `gemini-3.8-flash-tts` (not in `list_models` yet) | about 1 credit |
+| Music, 30 seconds | `lyria-3-clip` with `audio_kind: "music"` | about 8 credits |
+| Second opinion on code | `chat` with `gpt-6.2-sol`, or a Gemini or Grok model | 1 to 3 credits |
 
 One credit is one US cent.
 
