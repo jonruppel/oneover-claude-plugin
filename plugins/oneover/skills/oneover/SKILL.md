@@ -1,9 +1,9 @@
 ---
 name: oneover
-description: Make images, video, voiceovers, and music for the project with OneOver, and save them into the repo. Use when the work needs a picture, icon, favicon, social share card, product clip, voiceover, or background music, or when the user mentions OneOver. Also covers asking GPT, Gemini, or Grok for a second opinion through OneOver's chat tool.
+description: Make images, video, voiceovers, and music with OneOver, and save them into the project when there is one. Use when the work needs a picture, icon, favicon, social share card, product clip, voiceover, or background music, or when the user mentions OneOver. Also covers asking GPT, Gemini, or Grok for a second opinion through OneOver's chat tool.
 ---
 
-# OneOver media kit
+# OneOver
 
 OneOver puts the top image, video, voice, and music models behind one MCP server and one credit balance. You write the code; OneOver makes the assets; you save them into the project.
 
@@ -13,7 +13,9 @@ Slash commands in this plugin do the common jobs end to end: `/oneover:hero`, `/
 
 The plugin adds the server `oneover` at `https://api.oneover.com/functions/v1/mcp`. The first call asks the user to sign in: run `/mcp`, pick `plugin:oneover:oneover`, and sign in at oneover.com. If they have no account, they can create a free one there to get started; it comes with 50 credits.
 
-If the tools are missing or every call returns 401, tell the user to run `/mcp` and sign in. Do not say OneOver has no MCP server.
+In the Claude app (claude.ai or Claude Desktop, after uploading the plugin), the server is listed under Connectors on the plugin's page: the user clicks Connect there and signs in.
+
+If the tools are missing or every call returns 401, tell the user to sign in: `/mcp` in Claude Code, or Connect on the plugin's page in the Claude app. Do not say OneOver has no MCP server.
 
 ## Tools
 
@@ -42,7 +44,7 @@ One credit is one US cent.
 
 ## Saving assets into the project
 
-Every result is a URL on OneOver's CDN. A link is not the deliverable; the file in the repo is.
+Every result is a URL on OneOver's CDN. When you are working in a project you can write to, a link is not the deliverable; the file in the repo is. In a chat with no project folder, show the result and give its link, the model, and the credits it cost, and skip the steps below.
 
 1. Find where the project keeps static files: `public/` (Vite, Next.js, CRA), `static/` (SvelteKit, Hugo), `src/assets/` (Angular, some Vite apps), or `assets/`. Use the one the project already uses. If there is none, ask.
 2. Put each kind in its own folder: `images/`, `icons/`, `video/`, `audio/` under that root. Name files for what they show, in kebab-case: `hero-pour-over.jpg`, not `image1.jpg`.
