@@ -57,9 +57,11 @@ Every result is a URL on OneOver's CDN. When you are working in a project you ca
 
 Write prompts from the project itself: read the README, the landing page copy, and the theme colors before writing. Say the subject, the setting, the light, the palette, and where empty space should go for text. Image models misspell words; keep text out of photos and set it in code or with ImageMagick instead.
 
+For a logo, icon, sticker, or sprite that needs a see-through background, pass `background: "transparent"` to `generate_image` instead of asking for it in the prompt. It works on every image model (models that cannot draw transparency get the background cut out, for about 2 extra credits) and returns a PNG with a real alpha channel. When the result says `background: "transparent"`, the file has one; a result without that field says nothing about transparency either way. Keep the `.png` when saving.
+
 ## Rules
 
 - Generation spends the user's credits. For anything over about 50 credits in one go (several images, any video longer than 5 seconds, 4k), say the count and cost first and wait for a yes.
 - Never call `create_topup` unless the user asks to buy credits in this conversation.
 - Poll video every 15 to 20 seconds, not in a tight loop.
-- If a result is bad (garbled text, wrong shape, fake transparency checkerboards), say so and offer one retry with a better prompt. Do not retry silently.
+- If a result is bad (garbled text, wrong shape, a checkerboard painted into an image that was not requested with `background: "transparent"`), say so and offer one retry with a better prompt. Do not retry silently.
